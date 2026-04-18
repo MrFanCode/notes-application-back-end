@@ -12,7 +12,7 @@ class Note(Base):
     owner_id = Column(Integer, ForeignKey('users.id', ondelete="CASCADE"), nullable=False)
 
     date_created = Column(DateTime(timezone=True), server_default=func.now())
-    date_updated = Column(DateTime(timezone=True), onupdate=func.now())
+    date_updated = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
 
     owner = relationship('User', back_populates='notes')
 
